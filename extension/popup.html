@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Filter Helper for Superset</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="popup-header">
+        <h1>Filter Helper for Superset</h1>
+        <div class="help">
+          <button type="button" id="help-button" class="help-button" aria-label="Как пользоваться FHSS" aria-controls="help-panel" aria-expanded="false">?</button>
+          <div class="help-panel" id="help-panel" role="region" aria-label="Инструкция по использованию" hidden>
+            <p><strong>Сквозная включена.</strong> Выберите период для «Даты создания заказа». Раскройте «Сравнение», чтобы выбрать предыдущий период или шаг.</p>
+            <p><strong>Сквозная выключена.</strong> Выберите период для полей «От» и «До» или «Дата запроса». В поле «До» подставляется последний день периода.</p>
+            <p>Чтобы обновить отчёты, нажмите <strong>Apply filters</strong> на дашборде.</p>
+          </div>
+        </div>
+      </header>
+      <label class="mode-switch">
+        <input id="cross-dashboard" type="checkbox" role="switch" checked>
+        <span>Сквозная</span>
+      </label>
+      <p id="period-instructions">Выберите период для поля «Дата создания заказа».</p>
+      <div class="periods" id="periods"></div>
+      <details id="comparison">
+        <summary>Сравнение</summary>
+        <p id="comparison-source" role="status">Читаем «Дату создания заказа»…</p>
+        <div class="periods" id="comparison-periods"></div>
+        <div class="grain">
+          <label for="comparison-grain">Шаг сравнения</label>
+          <select id="comparison-grain">
+            <option value="">Выберите шаг</option>
+            <option value="day">День</option>
+            <option value="week">Неделя</option>
+            <option value="month">Месяц</option>
+            <option value="year">Год</option>
+            <option value="hour">Час</option>
+          </select>
+          <button type="button" id="set-comparison-grain" disabled>Установить шаг</button>
+        </div>
+      </details>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

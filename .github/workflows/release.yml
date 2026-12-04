@@ -1,0 +1,32 @@
+name: Release FHSS
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check JavaScript
+        shell: pwsh
+        run: |
+          foreach ($file in (Get-ChildItem 'extension/*.js')) {
+            node --check $file.FullName
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Package and publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $archive = & ./scripts/package.ps1 -Tag $env:GITHUB_REF_NAME
+          gh release create $env:GITHUB_REF_NAME $archive --verify-tag --generate-notes --title "FHSS $env:GITHUB_REF_NAME"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
