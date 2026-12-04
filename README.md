@@ -19,7 +19,16 @@
 
 ## Разработка и выпуск
 
-Для разработки загрузите папку `extension` в Chrome. Сборка для этого не нужна. Команды для локальных проверок и сведения о поддерживаемых фильтрах приведены в [PROJECT_STATUS.md](PROJECT_STATUS.md).
+Для разработки загрузите папку `extension` в Chrome. Сборка для этого не нужна. После изменений перезагрузите FHSS на странице `chrome://extensions` и проверьте выбор периода на дашборде Superset.
+
+Чтобы проверить синтаксис JavaScript, запустите в PowerShell из корня проекта:
+
+```powershell
+foreach ($file in (Get-ChildItem 'extension/*.js')) {
+    node --check $file.FullName
+    if ($LASTEXITCODE -ne 0) { throw "Ошибка синтаксиса в $($file.Name)" }
+}
+```
 
 Чтобы собрать ZIP локально, запустите в PowerShell из корня проекта:
 
